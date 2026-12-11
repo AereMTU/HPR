@@ -1,19 +1,7 @@
 #include "firmware.h"
 
-void firmware_init(void)
-{
-}
-
-void firmware_step(void)
-{
-}
-
-void firmware_run(void)
-{
-    firmware_init();
-
-    while (1)
-    {
-        firmware_step();
-    }
-}
+/**
+ * This is the entry point for our code once the MCU has booted up and run its initial setup
+ * sequence.
+ */
+void firmware_jump() {}

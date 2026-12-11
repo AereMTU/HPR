@@ -92,6 +92,10 @@ cmake --build Firmware/LVA_FlightControlModule/Host/build
 ctest --test-dir Firmware/LVA_FlightControlModule/Host/build --output-on-failure
 ```
 
+In VS Code, press **Ctrl+Shift+B** to run the default **Build and test host
+firmware** task. It configures the native host build, builds both core test
+targets, then runs CTest. This shortcut works on Windows and Linux.
+
 To build either STM32 image, change into its core directory, then configure and
 build its Debug image with the CMake preset:
 

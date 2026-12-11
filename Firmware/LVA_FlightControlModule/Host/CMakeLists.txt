@@ -1,5 +1,12 @@
 cmake_minimum_required(VERSION 3.22)
 
+if(WIN32 AND NOT CMAKE_C_COMPILER AND NOT DEFINED ENV{CC})
+    find_program(HOST_C_COMPILER NAMES clang gcc)
+    if(HOST_C_COMPILER)
+        set(CMAKE_C_COMPILER "${HOST_C_COMPILER}" CACHE FILEPATH "Host C compiler")
+    endif()
+endif()
+
 project(LVA_FlightControlModule_Host C)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
