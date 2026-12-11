@@ -39,6 +39,14 @@ add_executable(${CMAKE_PROJECT_NAME})
 # Include mx-generated
 include("mx-generated.cmake")
 
+target_sources(${CMAKE_PROJECT_NAME} PRIVATE
+    ../Firmware/CM7/firmware.c
+)
+
+target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
+    ../Firmware/CM7
+    ../Firmware/Common
+)
 
 # In order to use CMake for cross-compiling
 set(CMAKE_CXX_COMPILER_FORCED "true")

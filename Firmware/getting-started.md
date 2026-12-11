@@ -78,6 +78,58 @@ arm-none-eabi-gcc --version
 arm-none-eabi-g++ --version
 ```
 
+## Host-side Firmware Smoke Test
+
+The CM4 and CM7 firmware logic is kept separate from STM32 startup and HAL code
+so both cores can be compiled with a native desktop C compiler such as Clang or
+GCC. (The `arm-none-eabi-gcc` cross-compiler builds MCU firmware but cannot
+produce a runnable desktop test.) From the repository root, configure, build,
+and run both smoke tests with:
+
+```sh
+cmake -S Firmware/LVA_FlightControlModule/Host -B Firmware/LVA_FlightControlModule/Host/build -G Ninja -DCMAKE_C_COMPILER=clang
+cmake --build Firmware/LVA_FlightControlModule/Host/build
+ctest --test-dir Firmware/LVA_FlightControlModule/Host/build --output-on-failure
+```
+
+To build either STM32 image, change into its core directory, then configure and
+build its Debug image with the CMake preset:
+
+```sh
+cd Firmware/LVA_FlightControlModule/CM4
+cmake --preset Debug
+cmake --build --preset Debug
+
+cd ../CM7
+cmake --preset Debug
+cmake --build --preset Debug
+```
+
+For one-command builds, run the matching `.sh` script with `sh` on Unix-like
+systems or the `.bat` script on Windows from `Firmware/LVA_FlightControlModule`:
+
+| Build | Unix | Windows |
+|---|---|---|
+| CM4 and CM7 Release | [build-release-all.sh](./LVA_FlightControlModule/build-release-all.sh) | [build-release-all.bat](./LVA_FlightControlModule/build-release-all.bat) |
+| CM4 and CM7 Debug | [build-debug-all.sh](./LVA_FlightControlModule/build-debug-all.sh) | [build-debug-all.bat](./LVA_FlightControlModule/build-debug-all.bat) |
+| CM4 Release | [build-cm4-release.sh](./LVA_FlightControlModule/build-cm4-release.sh) | [build-cm4-release.bat](./LVA_FlightControlModule/build-cm4-release.bat) |
+| CM4 Debug | [build-cm4-debug.sh](./LVA_FlightControlModule/build-cm4-debug.sh) | [build-cm4-debug.bat](./LVA_FlightControlModule/build-cm4-debug.bat) |
+| CM7 Release | [build-cm7-release.sh](./LVA_FlightControlModule/build-cm7-release.sh) | [build-cm7-release.bat](./LVA_FlightControlModule/build-cm7-release.bat) |
+| CM7 Debug | [build-cm7-debug.sh](./LVA_FlightControlModule/build-cm7-debug.sh) | [build-cm7-debug.bat](./LVA_FlightControlModule/build-cm7-debug.bat) |
+
+The host tests compile and run the portable firmware entry points; they do not
+emulate the STM32H755, GPIO registers, interrupts, or peripheral timing. Keep
+register access and board-specific behavior out of the portable firmware logic
+and add host simulations or unit tests alongside those drivers as their
+interfaces are defined. Each STM32 `main()` completes its core-specific startup
+and initialization before entering that core's `firmware_run()`.
+
+Headers placed directly in `Firmware/Common` are available to both cores and
+the host tests with `#include "header.h"`. For headers in a library subfolder,
+include the subfolder in the path, such as `#include "sensors/imu.h"`. The
+CM4 and CM7 CMake targets each add their own firmware folder as well as the
+shared folder to the include search path.
+
 ## Accessing Source Code
 
 You only need to set up an SSH key once. It lets GitHub confirm that it is you when you connect from your computer.

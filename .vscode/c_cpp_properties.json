@@ -7,8 +7,14 @@
             "cStandard": "c11",
             "cppStandard": "c++20",
             "compileCommands": [
-                "${workspaceFolder}/Firmware/LVA_FlightControlModule/CM7/build/compile_commands.json",
-                "${workspaceFolder}/Firmware/LVA_FlightControlModule/CM4/build/compile_commands.json"
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/CM7/build/Debug/compile_commands.json",
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/CM7/build/Release/compile_commands.json",
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/CM4/build/Debug/compile_commands.json",
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/CM4/build/Release/compile_commands.json",
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/Host/build/compile_commands.json"
+            ],
+            "includePath": [
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/Firmware/Common"
             ]
         }
     ],
