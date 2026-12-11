@@ -96,6 +96,9 @@ In VS Code, press **Ctrl+Shift+B** to run the default **Build and test host
 firmware** task. It configures the native host build, builds both core test
 targets, then runs CTest. This shortcut works on Windows and Linux.
 
+GitHub Actions runs the host tests and cross-builds both cores in Debug and
+Release for every pull request. The workflow can also be started manually.
+
 To build either STM32 image, change into its core directory, then configure and
 build its Debug image with the CMake preset:
 
