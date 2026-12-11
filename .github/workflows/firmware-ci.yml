@@ -1,0 +1,41 @@
+name: Firmware CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-and-cross-builds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            cmake \
+            ninja-build \
+            gcc-arm-none-eabi \
+            libnewlib-arm-none-eabi
+
+      - name: Build and test host firmware
+        run: |
+          cmake -S Firmware/LVA_FlightControlModule/Host \
+            -B Firmware/LVA_FlightControlModule/Host/build \
+            -G Ninja
+          cmake --build Firmware/LVA_FlightControlModule/Host/build
+          ctest --test-dir Firmware/LVA_FlightControlModule/Host/build \
+            --output-on-failure
+
+      - name: Build CM4 and CM7 Debug firmware
+        run: sh Firmware/LVA_FlightControlModule/build-debug-all.sh
+
+      - name: Build CM4 and CM7 Release firmware
+        run: sh Firmware/LVA_FlightControlModule/build-release-all.sh
