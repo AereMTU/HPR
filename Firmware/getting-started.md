@@ -121,6 +121,13 @@ systems or the `.bat` script on Windows from `Firmware/LVA_FlightControlModule`:
 | CM7 Release | [build-cm7-release.sh](./LVA_FlightControlModule/build-cm7-release.sh) | [build-cm7-release.bat](./LVA_FlightControlModule/build-cm7-release.bat) |
 | CM7 Debug | [build-cm7-debug.sh](./LVA_FlightControlModule/build-cm7-debug.sh) | [build-cm7-debug.bat](./LVA_FlightControlModule/build-cm7-debug.bat) |
 
+To build both Release images and flash them over ST-LINK/SWD, run
+[build-flash-release.sh](./LVA_FlightControlModule/build-flash-release.sh) on
+Linux or [build-flash-release.bat](./LVA_FlightControlModule/build-flash-release.bat)
+on Windows. Install STM32CubeProgrammer and make `STM32_Programmer_CLI` available
+on `PATH` first. Use the `--build-only` option to build and check the ELF files
+without connecting to or programming a target.
+
 The host tests compile and run the portable firmware entry points; they do not
 emulate the STM32H755, GPIO registers, interrupts, or peripheral timing. Keep
 register access and board-specific behavior out of the portable firmware logic

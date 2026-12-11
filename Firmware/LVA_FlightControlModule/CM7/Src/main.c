@@ -141,7 +141,7 @@ int main(void)
 
     /* USER CODE END 2 */
 
-    firmware_run();
+    firmware_jump();
 }
 
 /**

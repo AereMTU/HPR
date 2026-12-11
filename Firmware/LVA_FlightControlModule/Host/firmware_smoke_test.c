@@ -7,7 +7,7 @@
  */
 int main(void)
 {
-    void firmware_jump();
+    firmware_jump();
 
     return 0;
 }
