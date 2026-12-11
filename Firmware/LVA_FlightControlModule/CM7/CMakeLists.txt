@@ -39,9 +39,14 @@ add_executable(${CMAKE_PROJECT_NAME})
 # Include mx-generated
 include("mx-generated.cmake")
 
+include("${CMAKE_CURRENT_SOURCE_DIR}/../Firmware/Common/cmake/driver_sources.cmake")
+
+firmware_set_platform(${CMAKE_PROJECT_NAME} stm32 PRIVATE)
+
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ../Firmware/CM7/firmware.c
 )
+firmware_add_driver_sources(${CMAKE_PROJECT_NAME} stm32)
 
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ../Firmware/CM7
