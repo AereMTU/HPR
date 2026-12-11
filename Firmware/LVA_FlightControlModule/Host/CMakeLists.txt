@@ -28,6 +28,7 @@ foreach(core IN ITEMS CM4 CM7)
         ../Firmware/${core}/firmware.c
     )
     firmware_add_driver_sources(${firmware_target} host)
+    firmware_set_platform(${firmware_target} host PUBLIC)
 
     target_include_directories(${firmware_target} PUBLIC
         ../Firmware/${core}

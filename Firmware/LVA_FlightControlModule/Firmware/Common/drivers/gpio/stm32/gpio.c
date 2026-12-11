@@ -13,7 +13,7 @@
  * ===============================================================
  */
 
-int test_function()
+int test_function(void)
 {
    return 1;
 }
