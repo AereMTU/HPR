@@ -4,8 +4,8 @@ Language: Cpp
 
 Standard: c++20
 
-IndentWidth: 4
-TabWidth: 4
+IndentWidth: 3
+TabWidth: 3
 UseTab: Never
 
 ColumnLimit: 100

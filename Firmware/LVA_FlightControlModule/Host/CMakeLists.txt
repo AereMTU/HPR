@@ -17,6 +17,8 @@ set(CMAKE_C_EXTENSIONS OFF)
 
 enable_testing()
 
+include("${CMAKE_CURRENT_SOURCE_DIR}/../Firmware/Common/cmake/driver_sources.cmake")
+
 foreach(core IN ITEMS CM4 CM7)
     string(TOLOWER "${core}" core_lower)
     set(firmware_target "${core_lower}_firmware")
@@ -25,6 +27,8 @@ foreach(core IN ITEMS CM4 CM7)
     add_library(${firmware_target} STATIC
         ../Firmware/${core}/firmware.c
     )
+    firmware_add_driver_sources(${firmware_target} host)
+
     target_include_directories(${firmware_target} PUBLIC
         ../Firmware/${core}
         ../Firmware/Common
