@@ -47,6 +47,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ../Firmware/CM4/firmware.c
 )
 firmware_add_driver_sources(${CMAKE_PROJECT_NAME} stm32)
+firmware_add_lib_sources(${CMAKE_PROJECT_NAME})
 
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ../Firmware/CM4

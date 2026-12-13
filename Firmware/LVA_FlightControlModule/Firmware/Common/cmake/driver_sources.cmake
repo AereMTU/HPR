@@ -21,3 +21,35 @@ function(firmware_add_driver_sources target platform)
         target_sources(${target} PRIVATE ${driver_sources})
     endif()
 endfunction()
+
+function(firmware_add_lib_sources target)
+    set(lib_root "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../lib")
+    set(skip_stdio_include FALSE)
+    if(ARGC GREATER 1 AND "${ARGV1}" STREQUAL "host")
+        set(skip_stdio_include TRUE)
+    endif()
+
+    file(GLOB_RECURSE lib_sources CONFIGURE_DEPENDS
+        "${lib_root}/*.c"
+    )
+    file(GLOB_RECURSE lib_entries LIST_DIRECTORIES true CONFIGURE_DEPENDS
+        "${lib_root}/*"
+    )
+
+    set(lib_include_directories)
+    foreach(lib_entry IN LISTS lib_entries)
+        if(IS_DIRECTORY "${lib_entry}")
+            if(NOT skip_stdio_include OR NOT lib_entry STREQUAL "${lib_root}/stdio")
+                list(APPEND lib_include_directories "${lib_entry}")
+            endif()
+        endif()
+    endforeach()
+
+    if(lib_sources)
+        target_sources(${target} PRIVATE ${lib_sources})
+    endif()
+
+    if(lib_include_directories)
+        target_include_directories(${target} PRIVATE ${lib_include_directories})
+    endif()
+endfunction()
