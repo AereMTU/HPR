@@ -41,13 +41,34 @@ include("mx-generated.cmake")
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/../Firmware/Common/cmake/driver_sources.cmake")
 
+set(FREERTOS_PORT GCC_ARM_CM7)
+set(FREERTOS_HEAP 4)
+
+add_library(freertos_config INTERFACE)
+target_include_directories(freertos_config SYSTEM INTERFACE
+    "${CMAKE_CURRENT_SOURCE_DIR}/Inc"
+)
+target_compile_definitions(freertos_config INTERFACE
+    projCOVERAGE_TEST=0
+)
+target_link_libraries(freertos_config INTERFACE stm32cubemx)
+
+add_subdirectory(
+    "${CMAKE_CURRENT_SOURCE_DIR}/../Firmware/CM7/RTOS"
+    "${CMAKE_CURRENT_BINARY_DIR}/freertos_kernel"
+)
+
 firmware_set_platform(${CMAKE_PROJECT_NAME} stm32 PRIVATE)
+target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
+    FIRMWARE_USE_FREERTOS=1
+)
 
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ../Firmware/CM7/firmware.c
 )
 firmware_add_driver_sources(${CMAKE_PROJECT_NAME} stm32)
 firmware_add_lib_sources(${CMAKE_PROJECT_NAME})
+target_link_libraries(${CMAKE_PROJECT_NAME} freertos_kernel)
 
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ../Firmware/CM7
