@@ -1,29 +1,42 @@
 #ifndef FIRMWARE_TEST_H
 #define FIRMWARE_TEST_H
 
+#ifndef SMOKE_TEST
+#define SMOKE_TEST 0
+#endif
+
 #if defined(FIRMWARE_PLATFORM_HOST)
 #include <stdio.h>
 #include <stdlib.h>
 
-static inline void firmware_test_print(const char *text)
+static inline char is_test_suite(void)
 {
-    fputs(text, stdout);
+   return SMOKE_TEST;
 }
 
-#define FIRMWARE_TEST_ASSERT(expression)                                      \
-    do                                                                        \
-    {                                                                         \
-        if (!(expression))                                                    \
-        {                                                                     \
-            fprintf(stderr, "Test assertion failed: %s (%s:%d)\n",            \
-                    #expression, __FILE__, __LINE__);                         \
-            abort();                                                          \
-        }                                                                     \
-    } while (0)
-#else
-static inline void firmware_test_print(const char *text)
+static inline void firmware_test_print(const char* text)
 {
-    (void)text;
+   fputs(text, stdout);
+}
+
+#define FIRMWARE_TEST_ASSERT(expression)                                                           \
+   do                                                                                              \
+   {                                                                                               \
+      if (!(expression))                                                                           \
+      {                                                                                            \
+         fprintf(stderr, "Test assertion failed: %s (%s:%d)\n", #expression, __FILE__, __LINE__);  \
+         abort();                                                                                  \
+      }                                                                                            \
+   } while (0)
+#else
+static inline void firmware_test_print(const char* text)
+{
+   (void)text;
+}
+
+static inline char is_test_suite(void)
+{
+   return 0;
 }
 
 #define FIRMWARE_TEST_ASSERT(expression) ((void)0)

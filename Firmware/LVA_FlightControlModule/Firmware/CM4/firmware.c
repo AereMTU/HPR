@@ -2,6 +2,7 @@
 
 #include "./drivers/uart/uart.h"
 #include "init_periph.h"
+#include "test/test.h"
 
 /**
  * This is the entry point for our code once the MCU has booted up and run its initial setup
@@ -11,7 +12,7 @@ void firmware_jump()
 {
    init_gpio();
 
-   while (1)
+   while (!is_test_suite())
    {
    }
 }
