@@ -14,9 +14,21 @@
                 "${workspaceFolder}/Firmware/LVA_FlightControlModule/build/host/compile_commands.json"
             ],
             "includePath": [
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/CM7/Inc",
                 "${workspaceFolder}/Firmware/LVA_FlightControlModule/Firmware/CM4",
                 "${workspaceFolder}/Firmware/LVA_FlightControlModule/Firmware/CM7",
-                "${workspaceFolder}/Firmware/LVA_FlightControlModule/Firmware/Common"
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/Firmware/CM7/init",
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/Firmware/Common",
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/Drivers/STM32H7xx_HAL_Driver/Inc",
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/Drivers/STM32H7xx_HAL_Driver/Inc/Legacy",
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/Drivers/CMSIS/Device/ST/STM32H7xx/Include",
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/Drivers/CMSIS/Include"
+            ],
+            "defines": [
+                "CORE_CM7",
+                "USE_HAL_DRIVER",
+                "STM32H755xx",
+                "USE_PWR_LDO_SUPPLY"
             ]
         }
     ],

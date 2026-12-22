@@ -1,0 +1,75 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build host tests and core executables",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/build/host"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Configure host firmware build",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-S",
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/Host",
+                "-B",
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/build/host",
+                "-G",
+                "Ninja",
+                "-DCMAKE_C_COMPILER=clang"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Test host firmware",
+            "type": "shell",
+            "command": "ctest",
+            "args": [
+                "--test-dir",
+                "${workspaceFolder}/Firmware/LVA_FlightControlModule/build/host",
+                "--output-on-failure"
+            ],
+            "dependsOn": "Build host tests and core executables",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Run CM4 host firmware",
+            "type": "shell",
+            "command": "${workspaceFolder}/Firmware/LVA_FlightControlModule/build/host/cm4_firmware.exe",
+            "dependsOn": "Build host tests and core executables",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run CM7 host firmware",
+            "type": "shell",
+            "command": "${workspaceFolder}/Firmware/LVA_FlightControlModule/build/host/cm7_firmware.exe",
+            "dependsOn": "Build host tests and core executables",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
