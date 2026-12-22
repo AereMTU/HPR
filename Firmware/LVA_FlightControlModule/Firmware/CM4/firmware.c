@@ -1,5 +1,6 @@
 #include "firmware.h"
 
+#include "./drivers/uart/uart.h"
 #include "init_periph.h"
 
 /**

@@ -28,11 +28,9 @@ foreach(core IN ITEMS CM4 CM7)
     add_library(${firmware_target} STATIC
         ../Firmware/${core}/firmware.c
     )
-    if(core STREQUAL "CM4")
-        target_sources(${firmware_target} PRIVATE
-            ../Firmware/CM7/init/init_periph.c
-        )
-    endif()
+    target_sources(${firmware_target} PRIVATE
+        ../Firmware/CM7/init/init_periph.c
+    )
     firmware_add_driver_sources(${firmware_target} host)
     firmware_set_platform(${firmware_target} host PUBLIC)
 
@@ -40,11 +38,9 @@ foreach(core IN ITEMS CM4 CM7)
         ../Firmware/${core}
         ../Firmware/Common
     )
-    if(core STREQUAL "CM4")
-        target_include_directories(${firmware_target} PUBLIC
-            ../Firmware/CM7/init
-        )
-    endif()
+    target_include_directories(${firmware_target} PUBLIC
+        ../Firmware/CM7/init
+    )
 
     add_executable(${test_target}
         firmware_smoke_test.c
