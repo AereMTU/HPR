@@ -28,14 +28,28 @@ jobs:
       - name: Build and test host firmware
         run: |
           cmake -S Firmware/LVA_FlightControlModule/Host \
-            -B Firmware/LVA_FlightControlModule/Host/build \
+            -B Firmware/LVA_FlightControlModule/build/host \
             -G Ninja
-          cmake --build Firmware/LVA_FlightControlModule/Host/build
-          ctest --test-dir Firmware/LVA_FlightControlModule/Host/build \
+          cmake --build Firmware/LVA_FlightControlModule/build/host
+          ctest --test-dir Firmware/LVA_FlightControlModule/build/host \
             --output-on-failure
 
       - name: Build CM4 and CM7 Debug firmware
-        run: sh Firmware/LVA_FlightControlModule/build-debug-all.sh
+        run: |
+          for core in CM4 CM7; do
+            cmake -S "Firmware/LVA_FlightControlModule/${core}" \
+              -B "Firmware/LVA_FlightControlModule/${core}/build" \
+              -G Ninja -DCMAKE_BUILD_TYPE=Debug \
+              -DCMAKE_TOOLCHAIN_FILE=Firmware/LVA_FlightControlModule/gcc-arm-none-eabi.cmake
+            cmake --build "Firmware/LVA_FlightControlModule/${core}/build"
+          done
 
       - name: Build CM4 and CM7 Release firmware
-        run: sh Firmware/LVA_FlightControlModule/build-release-all.sh
+        run: |
+          for core in CM4 CM7; do
+            cmake -S "Firmware/LVA_FlightControlModule/${core}" \
+              -B "Firmware/LVA_FlightControlModule/${core}/build-release" \
+              -G Ninja -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_TOOLCHAIN_FILE=Firmware/LVA_FlightControlModule/gcc-arm-none-eabi.cmake
+            cmake --build "Firmware/LVA_FlightControlModule/${core}/build-release"
+          done
