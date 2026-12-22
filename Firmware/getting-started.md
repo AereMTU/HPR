@@ -48,11 +48,13 @@ Depending on the chip you will be developing for, you need to download the requi
 
 These are command line tools used to compile code for ARM, and it is required. Download it [here](https://www.st.com/en/development-tools/stm32cubeclt.html?icmp=tt38569_gl_lnkon_apr2024) and select the download appropriate for your system, then run the installer located inside the zip file.
 
-### 7. CMake (If not installed already)
+### 7. Clang, MinGW & CMake (If not installed already)
 
 Check if you have CMake installed already:
 
 ```bash
+winget install --id=LLVM.LLVM -e
+winget install --id=MartinStorsjo.LLVM-MinGW.UCRT -e
 cmake --version
 ```
 

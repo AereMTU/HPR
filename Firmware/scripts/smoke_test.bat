@@ -1,0 +1,1 @@
+ctest --test-dir ../Firmware/LVA_FlightControlModule/build/host --output-on-failure

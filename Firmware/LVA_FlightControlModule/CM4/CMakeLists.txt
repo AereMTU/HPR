@@ -45,11 +45,13 @@ firmware_set_platform(${CMAKE_PROJECT_NAME} stm32 PRIVATE)
 
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ../Firmware/CM4/firmware.c
+    ../Firmware/CM7/init/init_periph.c
 )
 firmware_add_driver_sources(${CMAKE_PROJECT_NAME} stm32)
 
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ../Firmware/CM4
+    ../Firmware/CM7/init
     ../Firmware/Common
 )
 

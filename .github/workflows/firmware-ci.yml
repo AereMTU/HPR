@@ -8,15 +8,35 @@ permissions:
   contents: read
 
 jobs:
-  host-and-cross-builds:
+  host-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Install build tools
+      - name: Build and test host firmware
+        run: |
+          cmake -S Firmware/LVA_FlightControlModule/Host \
+            -B Firmware/LVA_FlightControlModule/build/host \
+            -G Ninja
+          cmake --build Firmware/LVA_FlightControlModule/build/host
+          ctest --test-dir Firmware/LVA_FlightControlModule/build/host \
+            --output-on-failure
+
+  cross-builds:
+    # Cross-compilation requires the large ARM GCC and Newlib packages, so keep
+    # it out of the fast pull-request test path. Run it on demand via Actions.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install ARM toolchain
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
@@ -25,17 +45,22 @@ jobs:
             gcc-arm-none-eabi \
             libnewlib-arm-none-eabi
 
-      - name: Build and test host firmware
-        run: |
-          cmake -S Firmware/LVA_FlightControlModule/Host \
-            -B Firmware/LVA_FlightControlModule/Host/build \
-            -G Ninja
-          cmake --build Firmware/LVA_FlightControlModule/Host/build
-          ctest --test-dir Firmware/LVA_FlightControlModule/Host/build \
-            --output-on-failure
-
       - name: Build CM4 and CM7 Debug firmware
-        run: sh Firmware/LVA_FlightControlModule/build-debug-all.sh
+        run: |
+          for core in CM4 CM7; do
+            cmake -S "Firmware/LVA_FlightControlModule/${core}" \
+              -B "Firmware/LVA_FlightControlModule/${core}/build" \
+              -G Ninja -DCMAKE_BUILD_TYPE=Debug \
+              -DCMAKE_TOOLCHAIN_FILE=Firmware/LVA_FlightControlModule/gcc-arm-none-eabi.cmake
+            cmake --build "Firmware/LVA_FlightControlModule/${core}/build"
+          done
 
       - name: Build CM4 and CM7 Release firmware
-        run: sh Firmware/LVA_FlightControlModule/build-release-all.sh
+        run: |
+          for core in CM4 CM7; do
+            cmake -S "Firmware/LVA_FlightControlModule/${core}" \
+              -B "Firmware/LVA_FlightControlModule/${core}/build-release" \
+              -G Ninja -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_TOOLCHAIN_FILE=Firmware/LVA_FlightControlModule/gcc-arm-none-eabi.cmake
+            cmake --build "Firmware/LVA_FlightControlModule/${core}/build-release"
+          done
