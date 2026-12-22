@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 
 if(WIN32 AND NOT CMAKE_C_COMPILER AND NOT DEFINED ENV{CC})
-    find_program(HOST_C_COMPILER NAMES clang gcc)
+    find_program(HOST_C_COMPILER NAMES cl clang-cl clang gcc cc)
     if(HOST_C_COMPILER)
         set(CMAKE_C_COMPILER "${HOST_C_COMPILER}" CACHE FILEPATH "Host C compiler")
     endif()
@@ -23,6 +23,7 @@ foreach(core IN ITEMS CM4 CM7)
     string(TOLOWER "${core}" core_lower)
     set(firmware_target "${core_lower}_firmware")
     set(test_target "${core_lower}_firmware_smoke_test")
+    set(host_target "${core_lower}_firmware_host")
 
     add_library(${firmware_target} STATIC
         ../Firmware/${core}/firmware.c
@@ -40,4 +41,10 @@ foreach(core IN ITEMS CM4 CM7)
     )
     target_link_libraries(${test_target} PRIVATE ${firmware_target})
     add_test(NAME ${test_target} COMMAND ${test_target})
+
+    # The smoke test remains a test target; this executable is the interactive
+    # host runner for the same core-specific firmware and host drivers.
+    add_executable(${host_target} firmware_host_main.c)
+    set_target_properties(${host_target} PROPERTIES OUTPUT_NAME "${core_lower}_firmware")
+    target_link_libraries(${host_target} PRIVATE ${firmware_target})
 endforeach()
